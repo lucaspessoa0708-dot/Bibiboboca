@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+body{background:#08101f;display:flex;justify-content:center;align-items:center;height:100vh;}
+.card{width:360px;background:#141d33;padding:35px;border-radius:30px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.heart{font-size:130px;animation:beat 1s infinite;}
+@keyframes beat{0%,100%{transform:scale(1);}25%{transform:scale(1.15);}50%{transform:scale(.95);}75%{transform:scale(1.1);}}
+h1{color:white;font-size:52px;margin-top:10px;}
+p{color:#cfcfcf;margin:20px 0;font-size:19px;}
+button{background:#ff4d88;color:white;border:none;padding:16px 45px;border-radius:40px;font-size:19px;cursor:pointer;transition:.3s;}
+button:hover{transform:scale(1.05);}
+#grafico{display:none;animation:fade .7s;}
+@keyframes fade{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.pizza{width:220px;height:220px;margin:auto;border-radius:50%;background:conic-gradient(#007BFF 0deg 330deg,#FFD400 330deg 360deg);position:relative;animation:girar 1s;}
+.pizza::after{content:"";position:absolute;width:120px;height:120px;background:#141d33;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);}
+@keyframes girar{from{transform:rotate(-180deg) scale(.5);opacity:0;}to{transform:rotate(0) scale(1);opacity:1;}}
+.info{margin-top:25px;color:white;font-size:19px;line-height:1.8;}
+.voltar{margin-top:25px;background:#2b3555;}
+.voltar:hover{background:#3b4972;}
+</style>
+</head>
+<body>
+<div class="card">
+<div id="inicio">
+<div class="heart">❤️</div>
+<h1>Eu te amo</h1>
+<p>Existe uma estatística importante para você.</p>
+<button onclick="mostrar()">Descobrir</button>
+</div>
+
+<div id="grafico">
+<div class="pizza"></div>
+<div class="info">
+🔵 <b>92%</b> — O quanto eu te amo ❤️<br><br>
+🟡 <b>8%</b> — O quanto eu te amo só que em amarelo 💛
+</div>
+<button class="voltar" onclick="voltar()">Voltar</button>
+</div>
+</div>
+
+<script>
+function mostrar(){
+document.getElementById("inicio").style.display="none";
+document.getElementById("grafico").style.display="block";
+}
+function voltar(){
+document.getElementById("grafico").style.display="none";
+document.getElementById("inicio").style.display="block";
+}
+</script>
+</body>
+</html>
